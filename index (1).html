@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>index.html</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B1030;--bg2:#141B4A;--card:#151C47;--ink:#F2F4FF;--mute:#9BA6D6;--line:#2A3470;--save:#2EE6C5;--indiv:#FF5C8A;--v:#8B7CFF;--amb:#FFC857;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#EDF0FF;--bg2:#DDE3FF;--card:#FFFFFF;--ink:#141B4A;--mute:#5A66A3;--line:#CCD4F5;--save:#0A9E86;--indiv:#E03468;--v:#6252E0;--amb:#D9951A}}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--bg);color:var(--ink);font-family:Cairo,"Segoe UI",Tahoma,sans-serif}
+body{background:radial-gradient(900px 500px at 85% -10%,var(--bg2),transparent 70%),var(--bg);padding:22px;max-width:1280px;margin:0 auto}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:10px;align-items:center;border:1px solid var(--line);border-radius:20px;background:linear-gradient(135deg,var(--bg2),transparent 80%);padding:26px 30px;margin-bottom:16px;overflow:hidden}
+.hero h1{font-size:34px;font-weight:900;line-height:1.25}
+.hero p{color:var(--mute);margin-top:8px;font-size:15px}
+.ratio{display:flex;align-items:baseline;gap:14px;margin-top:18px;direction:ltr;justify-content:flex-end;flex-wrap:wrap}
+.ratio b{font-size:64px;font-weight:900;line-height:1}
+.ratio .a{color:var(--indiv)}.ratio .b{color:var(--save)}
+.ratio span{font-size:22px;color:var(--mute)}
+.ratio em{font-style:normal;font-size:14px;color:var(--mute);width:100%;text-align:right;direction:rtl}
+.hero svg{width:100%;height:auto;display:block}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--c,var(--v))}
+.kpi .l{font-size:13px;color:var(--mute);font-weight:600}
+.kpi .v{font-size:36px;font-weight:900;margin-top:6px;line-height:1.1;direction:ltr;text-align:right;color:var(--c,var(--ink))}
+.kpi .v small{font-size:14px;font-weight:600;color:var(--mute);margin-inline-start:4px}
+.kpi .s{font-size:12.5px;color:var(--mute);margin-top:8px}
+.kpi.big{background:linear-gradient(160deg,color-mix(in srgb,var(--save) 22%,var(--card)),var(--card));border-color:var(--save)}
+.charts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ch{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.ch h2{font-size:17px;font-weight:800}
+.ch .sub{font-size:12.5px;color:var(--mute);margin:4px 0 16px;line-height:1.6}
+.cols{display:flex;justify-content:center;align-items:flex-end;gap:40px;height:230px;border-bottom:2px solid var(--line)}
+.col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:100px;height:100%}
+.col .bar{width:100%;border-radius:10px 10px 0 0}
+.col .n{font-weight:900;font-size:17px;margin-bottom:6px;direction:ltr}
+.lbls{display:flex;justify-content:center;gap:40px;margin-top:8px;font-size:13px;color:var(--mute)}
+.lbls span{width:100px;text-align:center}
+.gap{margin-top:14px;font-size:14px;font-weight:700;color:var(--save);background:color-mix(in srgb,var(--save) 14%,transparent);border-radius:10px;padding:10px 12px;text-align:center}
+.row{display:grid;grid-template-columns:78px 1fr;align-items:center;gap:10px;margin-bottom:14px;font-size:13px}
+.row .z{direction:ltr;text-align:right;color:var(--mute);font-weight:600}
+.track{height:28px;background:color-mix(in srgb,var(--line) 55%,transparent);border-radius:8px}
+.fill{height:100%;background:linear-gradient(90deg,var(--v),var(--save));border-radius:8px;display:flex;align-items:center;justify-content:flex-start;padding-inline:10px;color:#06102A;font-weight:900;font-size:13px;direction:ltr}
+.row .t{font-size:12px;color:var(--mute);margin-top:4px}
+.donutwrap{display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-content:center}
+.donut{width:176px;height:176px;border-radius:50%;position:relative;background:conic-gradient(var(--save) 0 35.5%,var(--v) 35.5% 63.1%,var(--amb) 63.1% 84.9%,var(--indiv) 84.9% 100%)}
+.donut::after{content:"1,000 طلب";position:absolute;inset:32px;background:var(--card);border-radius:50%;display:grid;place-content:center;font-weight:900;font-size:17px}
+.leg{font-size:13px;display:grid;gap:11px;min-width:170px}
+.leg div{display:flex;align-items:center;gap:8px;font-weight:600}
+.leg i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.leg b{direction:ltr;margin-inline-start:auto;padding-inline-start:12px;color:var(--mute);font-weight:600}
+footer{margin-top:16px;font-size:12px;color:var(--mute);text-align:center}
+.r{stroke-dasharray:1;stroke-dashoffset:1;animation:d 1.6s ease forwards}
+@keyframes d{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.r{animation:none;stroke-dashoffset:0}}
+@media (max-width:1000px){.hero{grid-template-columns:1fr}.hero h1{font-size:26px}.kpis{grid-template-columns:repeat(2,1fr)}.kpi.big{grid-column:span 2}.charts{grid-template-columns:1fr}.ratio b{font-size:48px}}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div>
+    <h1>Smart Neighbor &amp; Errand Pooling AI</h1>
+    <p>الجيران في طنطا بيشاركوا المشوار بدل ما كل واحد يطلب لوحده (El-Estad · El-Bahr · El-Nahhas · El-Helw · Saeed_St)</p>
+    <div class="ratio"><b class="a">1,000</b><span>طلب</span><span>←</span><b class="b">294</b><span>رحلة فقط</span><em>تجميع بـ DBSCAN وفّر 706 مشوار</em></div>
+  </div>
+  <svg id="map" viewBox="0 0 520 270" role="img" aria-label="طلبات متفرقة بتتجمّع في رحلات قليلة"></svg>
+</section>
+
+<section class="kpis">
+  <div class="kpi" style="--c:var(--ink)"><div class="l">إجمالي الطلبات</div><div class="v">1,000</div><div class="s">819 مجمّع · 181 فردي</div></div>
+  <div class="kpi" style="--c:var(--v)"><div class="l">نسبة الطلبات المجمّعة</div><div class="v">81.9<small>%</small></div><div class="s">Pooled ÷ Total</div></div>
+  <div class="kpi big" style="--c:var(--save)"><div class="l">إجمالي التوفير المالي</div><div class="v">14,949<small>جنيه</small></div><div class="s">50.0% من التكلفة الفردية</div></div>
+  <div class="kpi" style="--c:var(--amb)"><div class="l">المشاوير الموفرة</div><div class="v">706</div><div class="s">1,000 طلب في 294 رحلة</div></div>
+  <div class="kpi" style="--c:var(--indiv)"><div class="l">CO₂ Saved</div><div class="v">317.8<small>كجم</small></div><div class="s">من الطلبات المجمّعة</div></div>
+</section>
+
+<section class="charts">
+  <article class="ch">
+    <h2>التكلفة الفردية مقابل بعد التجميع</h2>
+    <p class="sub">Individual_Delivery_Cost مقابل Pooled_Cost_Per_Order</p>
+    <div class="cols">
+      <div class="col"><span class="n">29,903</span><div class="bar" style="height:100%;background:linear-gradient(180deg,var(--indiv),color-mix(in srgb,var(--indiv) 45%,var(--card)))"></div></div>
+      <div class="col"><span class="n">14,994</span><div class="bar" style="height:50.1%;background:linear-gradient(180deg,var(--save),color-mix(in srgb,var(--save) 45%,var(--card)))"></div></div>
+    </div>
+    <div class="lbls"><span>قبل التجميع</span><span>بعد التجميع</span></div>
+    <div class="gap">التجميع قلّل التكلفة للنص تقريباً</div>
+  </article>
+
+  <article class="ch">
+    <h2>التوفير حسب المنطقة</h2>
+    <p class="sub">Total Money Saved لكل Zone، والمشاوير الموفرة تحت كل شريط</p>
+    <div class="row"><span class="z">El-Estad</span><div><div class="track"><div class="fill" style="width:100%">4,016</div></div><div class="t">182 مشوار موفّر</div></div></div>
+    <div class="row"><span class="z">El-Nahhas</span><div><div class="track"><div class="fill" style="width:83.3%">3,347</div></div><div class="t">155 مشوار موفّر</div></div></div>
+    <div class="row"><span class="z">El-Bahr</span><div><div class="track"><div class="fill" style="width:78.2%">3,140</div></div><div class="t">153 مشوار موفّر</div></div></div>
+    <div class="row"><span class="z">El-Helw</span><div><div class="track"><div class="fill" style="width:56.4%">2,266</div></div><div class="t">109 مشوار موفّر</div></div></div>
+    <div class="row"><span class="z">Saeed_St</span><div><div class="track"><div class="fill" style="width:54.3%">2,182</div></div><div class="t">107 مشوار موفّر</div></div></div>
+  </article>
+
+  <article class="ch">
+    <h2>توزيع الطلبات حسب نوع المشوار</h2>
+    <p class="sub">عدد الطلبات لكل Errand_Type</p>
+    <div class="donutwrap">
+      <div class="donut" role="img" aria-label="Groceries 35.5%, Food 27.6%, Pharmacy 21.8%, Errand_Dropoff 15.1%"></div>
+      <div class="leg">
+        <div><i style="background:var(--save)"></i>Groceries<b>355 · 35.5%</b></div>
+        <div><i style="background:var(--v)"></i>Food<b>276 · 27.6%</b></div>
+        <div><i style="background:var(--amb)"></i>Pharmacy<b>218 · 21.8%</b></div>
+        <div><i style="background:var(--indiv)"></i>Errand_Dropoff<b>151 · 15.1%</b></div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<footer>نموذج تصميم مرجعي بأرقام حقيقية من pooled_errands_results.csv، والصفحة الفعلية تتبني في Power BI Desktop.</footer>
+
+<script>
+(function(){
+  var s=document.getElementById('map'),ns='http://www.w3.org/2000/svg',seed=7;
+  function R(){seed=(seed*9301+49297)%233280;return seed/233280}
+  var hubs=[[400,55],[420,125],[395,195],[440,245]];
+  var g='';
+  for(var i=0;i<44;i++){
+    var x=18+R()*190,y=14+R()*242,h=hubs[i%4],mx=(x+h[0])/2,my=(y+h[1])/2+(R()-.5)*50;
+    g+='<path class="r" pathLength="1" style="animation-delay:'+(i*0.03).toFixed(2)+'s" d="M'+x.toFixed(0)+' '+y.toFixed(0)+' Q'+mx.toFixed(0)+' '+my.toFixed(0)+' '+h[0]+' '+h[1]+'" fill="none" stroke="var(--save)" stroke-opacity=".5" stroke-width="1.3"/>';
+    g+='<circle cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" r="3.4" fill="var(--indiv)"/>';
+  }
+  hubs.forEach(function(h){
+    g+='<circle cx="'+h[0]+'" cy="'+h[1]+'" r="20" fill="var(--save)" fill-opacity=".16"/><circle cx="'+h[0]+'" cy="'+h[1]+'" r="9" fill="var(--save)"/>';
+  });
+  s.innerHTML=g;
+})();
+</script>
+</body>
+</html>
